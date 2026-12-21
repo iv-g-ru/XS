@@ -1,19 +1,19 @@
 XSDOC:
 .
-LINE 0: if it starts with "," (IMPORTANT: THIS APPLIES TO THE ENTIRE PROGRAM):
-. if followed by "+", it runs in "loud" mode (provided the program was launched in "loud" mode)
-. if followed by "-", it runs in "silent" mode
-. other parameters (separated by @): parameter 1 = launch type (+ or -), parameter 2 = opening character set (default: [), parameter 3 = command separator (default: |), parameter 4 = closing character set (default: ])
-. example of Line 0: ,+@(@,@) — now you can write `set(a,10)`, but not `set[a|10]`
+LINE 0: if it starts with "," (IMPORTANT, THIS AFFECTS THE ENTIRE PROGRAM):
+. if there is a + after the comma, it runs in loud mode (if startup is in loud mode).
+. if there is a - after the comma, it runs in silent mode.
+. other parameters (separated by @): parameter 1 - startup type (+ or -), parameter 2 - opening character set (default [ ), parameter 3 - command separator (default | ), parameter 4 - closing character set (default ] ).
+. example of line 0: ,+@(@,@), now you can write set(a,10) , but not set[a|10]
+
 .
 .
 ERRORS:
 .
 -1 End of program (normal termination)
 .
-0 Successful line execution (not an error)
-.
-1 Syntax error
+0 Successful execution of line (not an error)
+. 1 Syntax error
 . Causes:
 . Unknown command
 . Incorrect call format (missing [] or |)
@@ -22,8 +22,7 @@ ERRORS:
 . Causes:
 . Accessing an undeclared variable
 . Assigning a value to a non-existent variable
-.
-3 Incorrect number of arguments
+. 3 Incorrect number of arguments
 . Causes:
 . The command is missing parameters
 . Missing | separator
@@ -32,40 +31,45 @@ ERRORS:
 . Causes:
 . A number was expected, but a string was received
 . A string was expected, but a number was received
-. Non-numeric index in an array
+. Non-numeric index in array
 . typeset: invalid conversion
 .
 5 Internal interpreter error
 . Causes:
-. Error within the command
-. 6 Index out of array bounds
-. Reasons:
-. arrget: index less than 0 or greater than the array size
-. arrset: index less than 0 or greater than the array size
+. Error inside command
 .
-7 Named code missing
-. Reasons:
-. do[nc] or trydo[nc] call a non-existent named code
-. ::nc is undefined
+6 Index out of array bounds
+. Causes:
+. arrget: index less than 0 or greater than array size
+. arrset: index less than 0 or greater than array size
 .
-8 Could not find additional file
-. Reasons:
-. ::add could not find an xs file at the specified path
-.
+7 Name code missing
+. Causes:
+. do[nc] or trydo[nc] call a non-existent named code.
+
+::nc is undefined.
+
+8 could not find an additional file.
+
+Causes:
+. The ::add command could not find an xs file at the specified path.
+
 COMMANDS STARTING WITH :: OR _ GENERATE ONLY ERROR 5 OR 0 UNLESS OTHER ERRORS ARE STATED.
-.
+
 .
 COMMANDS:
 .
 . VARIABLES:
-. var[name] - create variable (0)
-. del[name] - delete variable
+. var[name] - create a variable (0)
+. del[name] - delete a variable
 . have[name|var] - check for existence (1 or 0)
-. ::push name - push variable onto stack
-. ::pop name - read variable from stack
+. ::push name - push a variable onto a separate stack
+. ::pop name - read a variable from a separate stack
+. push[name] - push a variable onto the dependent stack
+. pop[name] - read a variable from the dependent stack
 .
 . ASSIGNMENT (lines starting with "="):
-. =name|=value - assign
+. =name|=value - assign (copy if possible)
 . =name|+value - add
 . =name|-value - subtract
 . =name|*value - multiply
@@ -81,120 +85,127 @@ COMMANDS:
 . Example: +[result|=a:+b|5]- evaluates a+b and substitutes it, acting as a string beginning with =
 .
 . ARITHMETIC AND LOGIC (commands):
-. +[result|a|b] - addition, for strings, concatenation
+. +[result|a|b] - addition, for strings, concatenates
 . -[result|a|b] - subtraction, for string a, deletes b characters from the beginning
 . *[result|a|b] - multiplication
-. /[result|a|b] - division, for strings, reversal
-. %[resultat|a|b] — remainder, for strings it writes the height
-. &[result|a|b] - AND (1 or 0)
-. ^[result|a|b] - OR (1 or 0)
-. ?[result|a|b] - equal to (1 or 0)
-. ![result|a|b] - not equal to (1 or 0)
+. /[result|a|b] - division, for strings, reverses
+. %[result|a|b] - remainder
+. ?[result|a|b] - equals (1 or 0)
+. ![result|a|b] - not equal (1 or 0)
 . <[result|a|b] - less than (1 or 0)
 . >[result|a|b] - greater than (1 or 0)
+. &[result|a|b] - AND (1 or 0) for int only
+. ^[result|a|b] - OR (1 or 0) for int only
+. <<[result|a|b] - bitwise left shift (low-order characters are filled with 0) for int only
+. >>[result|a|b] - bitwise left shift (high-order characters are filled with the sign bit) for int only
+. >>>[result|a|b] - bitwise left shift (high-order characters are filled with 0) for int only
+.
+. STRINGS:
+. +[result|a|b] - concatenation
+. -[result|a|b] - a removes b characters from the beginning
+. *[result|a|b] - get the position of string b in string a, or -1 if the string does not exist. /[result|a] - reverse string a. %[result|a] - get the length of string a.
 . ARRAYS:
-. arr[name|size] - create an array
-. arrset[name|index|val] - set the value
-. arrget[name|index|var] - get the value
-. arrsiz[name|variable] - array size
-. arrdel[name] - delete an array
-. arrhave[name|variable] - check for existence (1 or 0)
-. When the program starts, an array with the program arguments "args" can be created
+. arr[name|size] - create an array.
+. arrset[name|index|val] - set the value.
+. arrget[name|index|var] - get the value.
+. arrsiz[name|variable] - array size.
+. arrdel[name] - delete an array.
+. arrhave[name|variable] - check for existence (1 or 0).
+. An array with the program arguments "args" may be created when the program starts.
 . INPUT/OUTPUT (loud mode):
-. pr[variable] - print (_ are replaced with spaces)
-. pr[] - empty string
-. in[variable] - console input (spaces in _)
+. pr[variable] - print (not recommended)
+. pr[] - empty string (not recommended)
+. in[variable] - read a line from the output stream (does not change the value if read permissions are insufficient)
+. out[variable] - output
+. err[variable] - output to the error output
 .
 . CONTROL:
-. ::: label name - create a label
-. go[label] - go to label
-. if[variable] - if not 0, not null, or true - execute the next line, otherwise skip
-. ifdo[variable|name] - if not 0, not null, or true - execute the named code, otherwise do not execute
-. ifgo[variable|label] - if not 0, not null, or true - go to :::label, otherwise do not go
+. :::labelname - create a label
+. go[label] - go to the label
+. if[variable] - if not 0, not null, or true - execute the next line; otherwise, skip
+. ifdo[variable|name] - if not 0, not null, or true - execute the named code; otherwise, do not execute
+. ifgo[variable|label] - if not 0, not null, or true - go to :::label; otherwise, do not go
 . _error[error] - generates an error
-. ::exit - terminates program execution
-. ::ret array - sets the program output to the array
+. ::exit- terminates program execution (generates error -1)
+. ::ret array - sets the program output to array
 .
 . NAMED CODE:
+. ::ncspase name - all subsequent named codes will be placed in the "name" namespace; leave name empty to write to the main namespace
 . ::nc name ... ::end - define a named code
-. do[name] - execute
-. trydo[name|err_var] - execute (write the error to the variable)
+. do[name] - execute a named code
+. trydo[name|error_var|error_message] - execute (write the error to a variable), write the error message to a variable
 . ifdo[variable|name] - if not 0, not null, or true - execute the named code; otherwise, do not execute
 .
 . USER COMMANDS:
 . ::cm name ... ::end - define a command
-. Arguments are passed as arg0 arg1 ...
-. SYSTEM CALLS (cando = true):
-. :sys::do[variable] - execute an OS command
-. :sys::outdo[var|array] - execute an OS command, save the output to an array
+. arguments are passed as arg0, arg1, ...
 .
+. SYSTEM CALLS (cando = true):
+. :sys::do[variable] - execute an OS command (use :: for line separators and _ for spaces).
+. :sys::outdo[variable|array] - execute an OS command (use :: for line separators and _ for spaces). Save the output to an array.
 . TYPES:
-. type[variable|result] - write the type (int/float/text/arr)
-. typeset[type|variable] - convert to type, important: a variable cannot be converted to an array
-. TRANSLATION (allows you to write an array as a variable, or write a variable as an array):
+. type[variable|result] - write the type (int/float/text/arr).
+. typeset[type|variable] - convert to a type. Important: a variable cannot be converted to an array.
+. TRANSLATION (allows you to write an array as a variable, or write a variable as an array:
 . movT[translation method|to|from]
 . Translation method:
-. arr - write the variable's value as an array
-. var - write the array's value as a variable
+. arr - write the variable value as an array
+. var - write the array value as a variable
+.
 . OTHER:
-. rand[variable]		- random number 0..1 (float)
-. ::home name		- writes the home path to the variable (verbose mode)
-. ::homeset name		- sets the home path in the variable (verbose mode)
-. ::add file		- adds the contents of the file to the program as executable code 
-. IMPORTANT! This command executes only during standard startup
-. example:
-. ::add util		- everything from file util.xs in the current folder is added to the program after ::add
-. _cando[name] 		- writes to the variable: whether the program is running in verbose mode
+. ::add file - runs before code execution begins, adding everything in the file to the program as executable code (adding all the code in place of this line)
+. *This command is executed only during standard startup
+. Example:
+. ::add util - adds everything from the util.xs file located in the current folder to the program after ::add
+. rand[variable] - random number 0..1 (float)
+. ::home name - writes the path to the home variable
+. _cando[name] - writes the security mode to the variable
+. _type[object|variable] - Writes the true type of an object to a variable.
+. _time[variable} - Returns the current time of the running Java virtual machine in nanoseconds.
+. MULTITHREADING: (and more)
 . _start[name|arguments|output|variable]
-. - in verbose mode: the named code "name" executes as a separate program in a separate thread, with an arguments array and an output array; the name of the started program is written to the variable
-. - in quiet mode: the named code "name" executes as a separate program in the current thread, with an arguments array and an output array; the name of the started program is written to the variable
-. _sleep[time]		- pauses execution for the specified time or longer (in milliseconds)
-. _time[variable]	- returns the current time value of the running Java Virtual Machine in nanoseconds
+. - in loud mode: the named code "name" is executed as a separate program in a separate thread, with an array of arguments and an array for output. The name of the running program is written to the variable.
+. - in quiet mode: the named code "name" is executed as a separate program in the current thread, with an array of arguments and an array for output. The name of the running program is written to the variable.
+. _sleep[time] - Pauses execution for the specified time or more (in milliseconds).
 . _run[name|arguments|output|variable]
-. - code from the "name" array executes as a separate program in the current thread, with an arguments array and an output array; the name of the started program is written to the variable
-. _name[variable]	- writes the program name to the variable
-. _getnum[variable]	- writes the total number of programs to the variable (verbose mode)
-. _write[variable]	- writes the variable to the memory slot reserved for this program (the slot has the same number as the program)
-. _read[name|variable]	- writes the cell's value to the variable (verbose mode)
-. _readnz[name|variable]	- writes the cell's value to the variable, waiting until the cell's value is no longer 0 (verbose mode)
-. _type[object|variable]	- writes the object's true type to the variable
-. NAMESPACES:
-. _movW[name|variable]	- copies the value of the variable into the variable named 'name' (within the target namespace).
-. _movL[variable|name]	- copies the value of the variable named 'name' (from the target namespace) into the specified variable.
-.	_jmp[current|name]	- saves all dependent variables, arrays, and named code from the current namespace, then switches to the namespace 'name', restoring the dependent variables, arrays, and named code associated with that namespace.
-. _namespace[variable]	- stores the name of the current namespace into the specified variable.
-. *Author's note: When defining your own commands, save any necessary data from the current namespace into global variables before switching to your own namespace—this prevents namespace pollution. Before exiting the command, restore the original namespace:
+. - the code from the array "name" is executed as a separate program in the current thread, with An array of arguments and an array for output. The name of the running program is written to a variable. _name[variable] - writes the program name to a variable. _getnum[variable] - writes the number of all programs to a variable (loud mode). _write[variable] - writes the variable to the cell reserved for this program (the cell has the same number as the program). _read[name|variable] - writes the value of a cell to a variable (loud mode). _readnz[name|variable|time] - writes the value of a cell to a variable, waiting until the cell value is no longer 0 (loud mode), or until the timeout (time in milliseconds) expires.
+.
+. NAMED SPACES:
+. _movW[name|variable] - writes the value of a variable to the variable name in independent variables. _movL[variable|name] - Writes the value of the independent variable "name" to the variable. _jmp[current|name] - Saves all dependent variables, the stack, arrays, and the namespace code in the current namespace and jumps to the namespace, restoring the values ​​of the dependent variables, the stack, arrays, and the namespace code. _namespace[variable] - Writes the name of the current namespace to the independent variable. _loadns[name] - Loads all namespace codes of the "name" namespace into the current namespace; leave name blank to load from the main namespace. *Author's note: In your commands, save everything you need from this namespace in world variables, then switch to your namespace to avoid contamination. Before exiting the command, restore the namespace:
 . ::cm command
-. _movW[a|arg0]
-. _movW[b|arg1]
-. _namespace[c]
-. _jmp[c|mynamespace]
+. ::push[arg0]
+. ::push[arg1]
+. _namespace[space]
+. _jmp[space|mynamespace]
 . var[err]
-. trydo[mycode|err]	// ensures that, in the event of an error, the external environment's variables remain intact
-. _movW[err|err]	// passes an error message back to the external environment, if needed
-. _jmp[mynamespace|c]
+. trydo[mycode|err] //to return the variables to the outside world intact in case of an error
+. _movW[err|err] //to send an error message to the world if necessary
+. _jmp[mynamespace|space]
 . ::end
 .
-COMMENTS are ",," or "//".
-EXAMPLE:
-. var[a] //declare a variable
+.
+COMMENTS are //
+.
+EXAMPLES: *XS program examples can be found in examples if this file/archive is available
+.
+var[a] //declare a variable
 var[b] //declare a variable
 var[result] //declare a variable
 set[a|10] //set a value
 set[b|20] //set a value
-+[result|a|b] //add a and b, storing the result in result
++[result|a|b] //addm a and b , storing the result in result
 pr[result] //print the result
 .
-::nc sum //declare a named code
-. var[sum] //declare a variable
-. +[sum|a|b]// add a and b, storing the result in sum
-. pr[sum] //print the result
-::end //end declaration of a named code
-var[a] //declare a variable
-var[b] //declare a variable
-set[a|1] //set a value
-ser[b|6] //set a value
-do[sum] //call a named code
+::nc sum //declare the named code
+. var[sum] //declare the variable
+. +[sum|a|b]// add a and b , storing the result in sum
+. ​​pr[sum] //print the result
+::end //end the declared named code
+var[a] //declare the variable
+var[b] //declare the variable
+set[a|1] //set the value
+set[b|6] //set the value
+do[sum] //call the named code
 . arr[arr|5] //declare an array
 var[value] //declare a variable
 arrset[arr|0|42] //set the value 42 in the arr array at index 0
@@ -203,7 +214,7 @@ pr[value] //print the result
 .
 .
 SECURITY:
-. in quiet mode: pr, in, :sys (and other commands marked as loud) are blocked.
+In quiet mode: pr, in, :sys (and other commands marked as loud) are blocked.
 
 SPACES:
-. are removed during standard startup
+are removed during standard startup.
