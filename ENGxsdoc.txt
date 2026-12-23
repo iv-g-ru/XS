@@ -101,9 +101,21 @@ COMMANDS:
 . >>>[result|a|b] - bitwise left shift (high-order characters are filled with 0) for int only
 .
 . STRINGS:
-. +[result|a|b] - concatenation
-. -[result|a|b] - a removes b characters from the beginning
-. *[result|a|b] - get the position of string b in string a, or -1 if the string does not exist. /[result|a] - reverse string a. %[result|a] - get the length of string a.
+. Creating a string: a string enclosed in " ", the following characters are not allowed in the string: \ [ ] | " Alternative ways of writing these characters: \\ for \, \[ for [, \] for ], \| for |, \" for \"
+. There is also an old way: just text without " ", the following characters are not allowed: \ [ ] | (" cannot appear at the beginning of the string), there is no alternative way of writing prohibited characters.
+. +[result|a|b] - concatenates
+. -[result|a|b] - removes b characters from the beginning of a
+. *[result|a|b] - get the position of string b in string a, or -1 if the string does not exist
+. /[result|a] - reverses string a
+. %[result|a] - get the length of string a
+. &[result|a|b] - trim string a to character b
+. ^[result|a|b|c] - cut b characters from the beginning of a and c characters from the end. Example:
+. *[i|"text"|"x"] //i=2
+. -[r|"text"|i] //r="xt"
+. &[r|r|1] //r="x"
+. +[r|r|"or"] //r="xor"
+. %[i|r] //i=3
+.
 . ARRAYS:
 . arr[name|size] - create an array.
 . arrset[name|index|val] - set the value.
@@ -216,5 +228,3 @@ pr[value] //print the result
 SECURITY:
 In quiet mode: pr, in, :sys (and other commands marked as loud) are blocked.
 
-SPACES:
-are removed during standard startup.
