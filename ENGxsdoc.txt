@@ -48,7 +48,6 @@ Causes:
 . The ::add command could not find an xs file at the specified path.
 
 COMMANDS STARTING WITH :: OR _ GENERATE ONLY ERROR 5 OR 0 UNLESS OTHER ERRORS ARE STATED.
-
 .
 COMMANDS:
 .
@@ -61,23 +60,13 @@ COMMANDS:
 . push[name] - push a variable onto the dependent stack
 . pop[name] - read a variable from the dependent stack
 .
-. ASSIGNMENT (lines starting with "="):
-. =name|=value - assign (copy if possible)
-. =name|+value - add
-. =name|-value - subtract
-. =name|*value - multiply
-. =name|/value - divide
-. =name|%value - remainder
-. =name|?value - compare (true/false)
-. =name|!value - not equal (true/false)
-. =name|<value - less than (true/false)
-. =name|>value - greater than (true/false)
 . CALCULATIONS IN ARGUMENTS (inside [ ]):
 . Any argument may begin with "=" and contain ":".
 . Format: =name:operator value
 . Example: +[result|=a:+b|5]- evaluates a+b and substitutes it, acting as a string beginning with =
 .
 . ARITHMETIC AND LOGIC (commands):
+. =[result|a] - assignment (copying if possible), works for every type
 . +[result|a|b] - addition, for strings, concatenates
 . -[result|a|b] - subtraction, for string a, deletes b characters from the beginning
 . *[result|a|b] - multiplication
