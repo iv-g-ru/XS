@@ -1,12 +1,5 @@
 XSDOC:
 .
-LINE 0: if it starts with "," (IMPORTANT, THIS AFFECTS THE ENTIRE PROGRAM):
-. if there is a + after the comma, it runs in loud mode (if startup is in loud mode).
-. if there is a - after the comma, it runs in silent mode.
-. other parameters (separated by @): parameter 1 - startup type (+ or -), parameter 2 - opening character set (default [ ), parameter 3 - command separator (default | ), parameter 4 - closing character set (default ] ).
-. example of line 0: ,+@(@,@), now you can write set(a,10) , but not set[a|10]
-
-.
 .
 ERRORS:
 .
