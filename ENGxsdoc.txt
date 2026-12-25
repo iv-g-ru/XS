@@ -155,7 +155,7 @@ COMMANDS:
 . ::home name - writes the path to the home variable
 . _cando[name] - writes the security mode to the variable
 . _type[object|variable] - Writes the true type of an object to a variable.
-. _time[variable} - Returns the current time of the running Java virtual machine in nanoseconds.
+. _time[variable} - Returns the current time of the running Java virtual machine in miliseconds.
 . MULTITHREADING: (and more)
 . _start[name|arguments|output|variable]
 . - in loud mode: the named code "name" is executed as a separate program in a separate thread, with an array of arguments and an array for output. The name of the running program is written to the variable.
