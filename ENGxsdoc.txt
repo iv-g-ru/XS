@@ -1,4 +1,5 @@
 XSDOC:
+eng version xsdoc(I`m sorry for "." in evry line, I don`t know whath, but it`s this)
 .
 .
 ERRORS:
@@ -39,8 +40,7 @@ ERRORS:
 7 Name code missing
 . Causes:
 . do[nc] or trydo[nc] call a non-existent named code.
-
-::nc is undefined.
+. ::nc ... ::end is undefined.
 
 8 could not find an additional file.
 
@@ -83,8 +83,8 @@ COMMANDS:
 . >>>[result|a|b] - bitwise left shift (high-order characters are filled with 0) for int only
 .
 . STRINGS:
-. Creating a string: a string enclosed in " ", the following characters are not allowed in the string: \ [ ] | " Alternative ways of writing these characters: \\ for \, \[ for [, \] for ], \| for |, \" for \"
-. There is also an old way: just text without " ", the following characters are not allowed: \ [ ] | (" cannot appear at the beginning of the string), there is no alternative way of writing prohibited characters.
+. Creating a string: a string enclosed in " ". The following characters are not allowed in a string: \ [ ] | ". Alternative ways of writing these characters: \\ for \, \o for [, \c for ], \s for |, \' for \"
+. There is also an old way: just text without " ". The following characters are not allowed: \ [ ] | (" cannot appear at the beginning of a line). There is no alternative way of writing prohibited characters.
 . +[result|a|b] - concatenates
 . -[result|a|b] - removes b characters from the beginning of a
 . *[result|a|b] - get the position of string b in string a, or -1 if the string does not exist

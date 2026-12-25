@@ -1,4 +1,4 @@
-ENG: (For reading javadoc, you can use Google Translate.)
+ENG: (For reading javadoc, you can use Google Translate. becouse I not translated this file)
 
 About the project:
 This is a lightweight interpreted programming language with an interpreter in a jar size of less than 50 KB. XS can serve as a scripting language in a project or as a standalone language. XS can interact with the Java ecosystem and make system calls, and also features built-in multithreading and the ability to make system calls.
@@ -17,7 +17,7 @@ To run via a component: add `XS.jar` to your classpath and call `org.iv_g.main.M
 
 Syntax for Notepad++: xs.xml (in Notepad++, Syntax > Custom Syntax > Set Custom Syntax > Import)
 
-The compact size of the JAR will also ensure faster startup and JIT compilation. Current size: 46,0 KB (47 118 bytes)
+The compact size of the JAR will also ensure faster startup and JIT compilation. Current size: 44,1 KB (45 212 bytes)
 
 XS programs in silent mode can do anything the operating system command line or any Java program can.
 
@@ -53,9 +53,6 @@ pr[value]
 
 </pre>
 
-(The syntax is customizable and extensible; more details on customization and extensibility are in the Javadoc)
-
-
 
 RU:
 
@@ -76,7 +73,7 @@ RU:
 
 синтаксис для notepad++ : xs.xml (в notepad++ синтаксисы > польз. синтаксис > задать свой синтаксис > импорт)
 
-компактность jar так же обеспечит более высокую скорость запуска, и jit компиляции. вес на текущий момент: 46,0 КБ (47 118 байт)
+компактность jar так же обеспечит более высокую скорость запуска, и jit компиляции. вес на текущий момент: 44,1 КБ (45 212 байт)
 
 программы на XS в громком режиме способны выполнять всё что способна выполнять командная строка операционной системы или любая java программа
 
@@ -112,4 +109,5 @@ RU:
  
  </pre>
  
-(синтаксис настраиваемый, разширяемый, более подробно о настройке и резширении в javadoc)
+нахрена я это делаю...
+XS-это на самом деле ХS(Х-кирилическая), это Хрень Slow, ведь XS всё таки интерпритатор, от того S как Slow, медленный, а Хрень потому что за 7 часов шо-то иное как хрень (тем более мне) не сделать, однако XS уже не хрень, от того первого XS почти ничего уж не осталось
