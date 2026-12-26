@@ -89,8 +89,8 @@ COMMANDS:
 . &[result|a|b] - AND (1 or 0) for int only
 . ^[result|a|b] - OR (1 or 0) for int only
 . <<[result|a|b] - bitwise left shift (low digits filled with 0) for int only
-. >>[result|a|b] - bitwise left shift (high digits filled with sign bit) for int only
-. >>>[result|a|b] - bitwise left shift (high order filled with 0) for int only
+. >>[result|a|b] - bitwise right shift (high digits filled with sign bit) for int only
+. >>>[result|a|b] - bitwise right shift (high order filled with 0) for int only
 .
 . STRINGS:
 . string creation: string, enclosed in " ", the following characters are not allowed in the string: \ [ ] | " Alternative way of writing these characters: \\ for \, \o for [, \c for ], \s for |, \' for \"
