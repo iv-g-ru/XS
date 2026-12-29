@@ -159,7 +159,10 @@ command[a|b]//a=a+b,a=3
 . :procget[process|input|output|error_output] -retrieve the process's PrintStream (input), InputStream (output), and error InputStream (error_output)
 . :out[output|data]		-write data to the output (PrintStream)
 . :in[variable|input]		-read data from the input (InputStream) into the variable
-
+. :new[variable|class|types|arguments] — create an instance of the class specified by `class` (full class name) using a constructor that matches the parameter types provided in the `types` array (full names of classes or primitive types), passing in the `arguments`; store the resulting object in `variable`.(cando = true)
+.	:do[result|variable|method|types|arguments] — invoke the method specified by `method` (method name) on the object stored in `variable`, using the parameter types provided in the `types` array (full names of classes or primitive types) and passing in the `arguments`; store the result in `result`.(cando = true)
+. :sdo[result|variable|method|types|arguments] — invoke the method specified by `method` (method name) on the object stored in `variable`, using the parameter types provided in the `types` array (full names of classes or primitive types) and passing in the `arguments`; store the result in `result`.(cando = true)
+.
 . TYPES:
 . type[variable|result] - write the type (int/float/text/arr)
 . typeset[type|variable] - convert to a type. Important: a variable cannot be converted to an array.
