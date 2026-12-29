@@ -7,7 +7,7 @@ Regarding security: when using XS.jar as a library, you can set the `cando=false
 
 This contains an interpreter for the XS programming language and its Javadoc. Details are in Javadoc. The XS documentation is in engxsdoc.txt.
 
-XS project: https://github.com/iv-g-ru/XScmd
+Apache-2.0 license
 
 Usage:
 
@@ -63,7 +63,7 @@ RU:
 
 тут содержится интерпретатор для языка программирования XS и javadoc к нему. подробности в javadoc. документация по языку XS в xsdoc.txt.
 
-проект на языке xs: https://github.com/iv-g-ru/XScmd
+Apache-2.0 license
 
 Использование:
 
