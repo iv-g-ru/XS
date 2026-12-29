@@ -135,7 +135,7 @@ COMMANDS:
 . ::exit - terminates program execution (generates error -1)
 . ::ret array - sets the program output to array
 . NAMED CODE:
-. ::ncspase name - all subsequent named codes will be placed in the "name" namespace; leave name empty for writing to the main namespace
+. ::ncspace name - all subsequent named codes will be placed in the "name" namespace; leave name empty for writing to the main namespace
 . ::nc name ... ::end - define a named code
 . do[name] - execute the named code
 . trydo[name|err_var|error_message] - execute (write the error to the variable), write the error message to the variable
