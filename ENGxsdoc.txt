@@ -116,6 +116,7 @@ COMMANDS:
 . arrsiz[name|variable] - array size
 . arrdel[name] - delete an array
 . arrhave[name|variable] - check for existence (1 or 0)
+. arrnew[name|element0...elementN] — create an array with pre-set values ​​(an element can be a variable)
 . An array with the program arguments "args" can be created when the program starts
 .
 . INPUT/OUTPUT (loud mode):
