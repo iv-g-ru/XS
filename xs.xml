@@ -30,7 +30,7 @@ _type out err :in :out</Keywords>
             <Keywords name="Keywords2">+ - * / % &amp; ^ ? ! &lt; &gt; = </Keywords>
             <Keywords name="Keywords3">::del ::load ::write _start _sleep _time
 _run _name _getnum _write _read _readnz
-_movW _movL _jmp _namespace ::ncspase
+_movW _movL _jmp _namespace ::ncspace
 _loadns  :sysdo :procget</Keywords>
             <Keywords name="Keywords4">go if ifdo ifgo do trydo ::nc ::cm ::end ::exit ::add
 ::push ::pop ::home ::homeset _error _cando 
