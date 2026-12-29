@@ -154,9 +154,11 @@ set[a|1]
 set[b|2]
 command[a|b]//a=a+b,a=3
 .
-. SYSTEM CALLS (cando = true):
-. :sys::do[variable] - execute an OS command (use :: to separate lines, and _ for spaces).
-. :sys::outdo[var|array] - execute an OS command (use :: for line separators and _ for spaces), saving the output to an array.
+. INTERACTING WITH THE ENVIRONMENT:
+. :sysdo[variable|array]	-request the OS to execute commands from the array; store the resulting process in the variable (cando = true)
+. :procget[process|input|output|error_output] -retrieve the process's PrintStream (input), InputStream (output), and error InputStream (error_output)
+. :out[output|data]		-write data to the output (PrintStream)
+. :in[variable|input]		-read data from the input (InputStream) into the variable
 
 . TYPES:
 . type[variable|result] - write the type (int/float/text/arr)
